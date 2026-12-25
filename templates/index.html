@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta charset="UTF-8">
+  <title>cubeaverage</title>
+</head>
+<body>
+  <div id="mode-selector">
+    <form method="POST" class="inline-form">
+      <input type="hidden" name="action" value="set_mode">
+      <input type="hidden" name="mode" value="mo3">
+      <button id="mo3-btn" type="submit">Mean of 3 (Mo3)</button>
+    </form>
+
+    <form method="POST" class="inline-form">
+      <input type="hidden" name="action" value="set_mode">
+      <input type="hidden" name="mode" value="ao5">
+      <button id="ao5-btn" type="submit">Average of 5 (Ao5)</button>
+    </form>
+  </div>
+
+  <div id="workspace" class="{% if not mode and not error %}hidden{% endif %}">
+    <p id="mode-label">
+      Mode: <strong id="mode-text">{{ mode|upper if mode else '' }}</strong>
+    </p>
+
+    <form method="POST" id="solve-form">
+      <input type="hidden" name="action" value="add">
+      <label>
+        Solve time:
+        <input
+          type="text"
+          name="solve_time"
+          placeholder="e.g. 12.34, 1:10.55, or DNF"
+          autocomplete="off"
+          autofocus
+          {% if max_solves and solves|length >= max_solves %}disabled{% endif %}
+        >
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          name="plus2"
+          {% if max_solves and solves|length >= max_solves %}disabled{% endif %}
+        > +2
+      </label>
+      <button
+        type="submit"
+        {% if max_solves and solves|length >= max_solves %}disabled{% endif %}
+      >Add Solve</button>
+    </form>
+
+    <form method="POST" id="reset-form" class="inline-form">
+      <input type="hidden" name="action" value="reset">
+      <button id="reset-btn" type="submit">Reset</button>
+    </form>
+
+    <form method="POST" id="back-form" class="inline-form">
+      <input type="hidden" name="action" value="clear_mode">
+      <button type="submit">Change Mode</button>
+    </form>
+
+    {% if error %}
+      <p id="error">{{ error }}</p>
+    {% endif %}
+
+    <div id="solves-list">
+      <p>Solves ({{ solves|length }}{% if max_solves %}/{{ max_solves }}{% endif %}):</p>
+      <ul>
+        {% for solve in solves %}
+          <li>{{ solve }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% if stats.current is not none %}
+      <div id="result">Result: {{ stats.current }}</div>
+    {% else %}
+      {% if mode == 'mo3' and stats.live_mean is not none %}
+        <div id="live-mean">Current Mean: {{ stats.live_mean }}</div>
+      {% elif mode == 'ao5' and stats.show_bpa_wpa %}
+        <div id="live-stats">
+          <p>BPA: <span id="bpa-value">{{ stats.bpa if stats.bpa is not none else '--' }}</span></p>
+          <p>WPA: <span id="wpa-value">{{ stats.wpa if stats.wpa is not none else '--' }}</span></p>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</body>
+</html>
