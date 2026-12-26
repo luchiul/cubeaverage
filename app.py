@@ -169,8 +169,10 @@ def compute_stats(mode: str, solves: list):
         "show_bpa_wpa": True,
     }
 
+
 @app.route("/", methods=["GET", "POST"])
 @app.route("/home", methods=["GET", "POST"])
+
 def index():
     session.setdefault("mode", None)
     session.setdefault("solves", [])
@@ -253,6 +255,7 @@ def index():
         stats=formatted_stats,
         error=error,
     )
+
 
 @app.route("/about")
 def info():

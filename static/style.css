@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -19,6 +20,7 @@ body {
 
 .inline-form {
   display: inline-block;
+
 }
 
 .topbar {
@@ -97,3 +99,4 @@ body {
     background-clip: text;
     color: transparent;
 }
+
