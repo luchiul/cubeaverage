@@ -84,11 +84,11 @@
     </form>
 
     {% if error %}
-      <p id="error">{{ error }}</p>
+      <p id="error" class="paraFont" >{{ error }}</p>
     {% endif %}
 
     <div id="solves-list">
-      <p>Solves ({{ solves|length }}{% if max_solves %}/{{ max_solves }}{% endif %}):</p>
+      <p class="paraFont" >Solves ({{ solves|length }}{% if max_solves %}/{{ max_solves }}{% endif %}):</p>
       <ul>
         {% for solve in solves %}
           <li>{{ solve }}</li>
@@ -103,8 +103,8 @@
         <div id="live-mean">Current Mean: {{ stats.live_mean }}</div>
       {% elif mode == 'ao5' and stats.show_bpa_wpa %}
         <div id="live-stats">
-          <p>BPA: <span id="bpa-value">{{ stats.bpa if stats.bpa is not none else '--' }}</span></p>
-          <p>WPA: <span id="wpa-value">{{ stats.wpa if stats.wpa is not none else '--' }}</span></p>
+          <p class="paraFont" >BPA: <span id="bpa-value">{{ stats.bpa if stats.bpa is not none else '--' }}</span></p>
+          <p class="paraFont">WPA: <span id="wpa-value">{{ stats.wpa if stats.wpa is not none else '--' }}</span></p>
         </div>
       {% endif %}
     {% endif %}
